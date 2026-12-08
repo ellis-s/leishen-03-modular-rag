@@ -73,8 +73,19 @@ class Indexer:
     return index
 
   # 加载已存在的索引
+  def load_index(self) -> VectorStoreIndex:
+    print('开始加载索引...')
+    index = VectorStoreIndex.from_vector_store(self.vector_store,storage_context=self.storage_context)
+    return index
 
 
-if __name__ == '__main__':
-  indexer = Indexer()
-  indexer.index_documents(Path('docs/辰光Agent平台说明书.md'))
+# if __name__ == '__main__':
+  # indexer = Indexer()
+  # 第一步
+  # indexer.index_documents(Path('docs/辰光Agent平台说明书.md'))
+
+  # 第二步
+  # index = indexer.load_index()
+  # query_engine = index.as_query_engine()
+  # response = query_engine.query('辰光Agent平台有哪些功能？')
+  # print(response)
